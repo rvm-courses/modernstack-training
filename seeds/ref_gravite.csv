@@ -1,0 +1,5 @@
+code,libelle,ordre_gravite
+1,Indemne,1
+2,Tué,4
+3,Blessé hospitalisé,3
+4,Blessé léger,2

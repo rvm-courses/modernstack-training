@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: slv_accidents
+    description: "Un accident par ligne, à partir des fichiers caracteristiques. Codes -1 remplacés par null."
+    columns:
+      - name: num_acc
+        description: "Identifiant de l'accident (Num_Acc, ou Accident_Id en 2022)."
+        data_tests: [unique, not_null]
+      - name: date_heure
+        description: "Date et heure de l'accident."
+        data_tests: [not_null]
+      - name: dep
+        description: "Code du département (2A, 2B, 971...)."
+      - name: lum
+        description: "Conditions d'éclairage, voir ref_luminosite."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+      - name: atm
+        description: "Conditions atmosphériques, voir ref_meteo."
+      - name: latitude
+        description: "Latitude en degrés décimaux."
+
+  - name: slv_lieux
+    description: "Description de la route, dédoublonnée : une ligne par accident."
+    columns:
+      - name: num_acc
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('slv_accidents')
+                field: num_acc
+      - name: catr
+        description: "Catégorie de route, voir ref_categorie_route."
+      - name: vma
+        description: "Vitesse maximale autorisée (km/h)."
+
+  - name: slv_vehicules
+    description: "Un véhicule impliqué par ligne."
+    columns:
+      - name: id_vehicule
+        data_tests: [unique, not_null]
+      - name: catv
+        description: "Catégorie de véhicule, voir ref_categorie_vehicule."
+
+  - name: slv_usagers
+    description: "Une personne impliquée par ligne."
+    columns:
+      - name: id_usager
+        data_tests: [not_null]
+      # TODO 5 (suite) : ajouter les tests
+      #   - relationships entre slv_usagers.num_acc et slv_accidents.num_acc (en severity: warn)
+      #   - accepted_values sur grav (1, 2, 3, 4)
+      #   - unicité de la paire (num_acc, id_usager)

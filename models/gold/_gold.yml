@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: fct_usagers_accidents
+    description: "Table de faits : une ligne par usager impliqué, enrichie de l'accident, de la route et du véhicule."
+    columns:
+      - name: num_acc
+        description: "Identifiant de l'accident."
+        data_tests: [not_null]
+      - name: annee
+        description: "Année du fichier source, sert de clé de rechargement incrémental."
+      - name: gravite
+        description: "Libellé de la gravité pour l'usager."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Indemne', 'Tué', 'Blessé hospitalisé', 'Blessé léger']
+      - name: est_tue
+        description: "Vrai si l'usager est décédé dans les 30 jours."
+      - name: groupe_vehicule
+        description: "Famille du véhicule de l'usager (Voiture, Deux-roues motorisé, Vélo...)."
+
+  - name: mart_accidents_departement_mois
+    description: "Nombre d'accidents, d'usagers, de tués et d'hospitalisés par département et par mois."
+    columns:
+      - name: nb_accidents
+        data_tests: [not_null]
+
+  - name: mart_gravite_conditions
+    description: "Part des usagers tués ou hospitalisés selon la luminosité et la catégorie de route."
+

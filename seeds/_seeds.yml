@@ -1,0 +1,28 @@
+version: 2
+
+seeds:
+  - name: ref_gravite
+    description: "Libellés de la gravité des blessures (variable grav). Attention : l'ordre des codes ne suit pas la gravité."
+    columns:
+      - name: code
+        data_tests: [unique, not_null]
+  - name: ref_luminosite
+    description: "Libellés des conditions d'éclairage (variable lum)."
+    columns:
+      - name: code
+        data_tests: [unique, not_null]
+  - name: ref_meteo
+    description: "Libellés des conditions atmosphériques (variable atm)."
+    columns:
+      - name: code
+        data_tests: [unique, not_null]
+  - name: ref_categorie_route
+    description: "Libellés des catégories de route (variable catr)."
+    columns:
+      - name: code
+        data_tests: [unique, not_null]
+  - name: ref_categorie_vehicule
+    description: "Libellés des catégories de véhicule (variable catv) et regroupement en grandes familles."
+    columns:
+      - name: code
+        data_tests: [unique, not_null]

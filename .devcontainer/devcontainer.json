@@ -1,0 +1,22 @@
+{
+  "name": "TP dbt + DuckDB : accidents de la route",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "hostRequirements": {
+    "cpus": 2
+  },
+  // Exécuté une seule fois, à la création du codespace
+  "postCreateCommand": "pip install --user -r requirements.txt && bash scripts/telecharger_donnees.sh 2022 2023 2024",
+  "forwardPorts": [8080, 4213],
+  "portsAttributes": {
+    "8080": { "label": "Documentation dbt" },
+    "4213": { "label": "Interface DuckDB" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    },
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  }
+}

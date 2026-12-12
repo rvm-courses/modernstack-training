@@ -1,0 +1,32 @@
+code,libelle,groupe
+0,Indéterminable,Autre
+1,Bicyclette,Vélo
+2,Cyclomoteur < 50 cm3,Deux-roues motorisé
+3,Voiturette,Voiture
+7,Véhicule léger seul,Voiture
+10,Véhicule utilitaire 1.5 à 3.5 t,Utilitaire
+13,Poids lourd 3.5 à 7.5 t,Poids lourd
+14,Poids lourd > 7.5 t,Poids lourd
+15,Poids lourd > 3.5 t avec remorque,Poids lourd
+16,Tracteur routier seul,Poids lourd
+17,Tracteur routier avec semi-remorque,Poids lourd
+20,Engin spécial,Autre
+21,Tracteur agricole,Autre
+30,Scooter < 50 cm3,Deux-roues motorisé
+31,Motocyclette 50 à 125 cm3,Deux-roues motorisé
+32,Scooter 50 à 125 cm3,Deux-roues motorisé
+33,Motocyclette > 125 cm3,Deux-roues motorisé
+34,Scooter > 125 cm3,Deux-roues motorisé
+35,Quad léger <= 50 cm3,Autre
+36,Quad lourd > 50 cm3,Autre
+37,Autobus,Transport en commun
+38,Autocar,Transport en commun
+39,Train,Transport en commun
+40,Tramway,Transport en commun
+41,Trois-roues motorisé <= 50 cm3,Deux-roues motorisé
+42,Trois-roues motorisé 50 à 125 cm3,Deux-roues motorisé
+43,Trois-roues motorisé > 125 cm3,Deux-roues motorisé
+50,Engin de déplacement personnel motorisé,EDP
+60,Engin de déplacement personnel non motorisé,EDP
+80,Vélo à assistance électrique,Vélo
+99,Autre véhicule,Autre

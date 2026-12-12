@@ -1,0 +1,7 @@
+accidents:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: accidents.duckdb
+      threads: 2

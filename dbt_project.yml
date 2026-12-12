@@ -1,0 +1,30 @@
+name: accidents
+version: "1.0.0"
+profile: accidents
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  accidents:
+    bronze:
+      +schema: bronze
+      +materialized: table
+    silver:
+      +schema: silver
+      +materialized: table
+      +enabled: false   # TODO partie 3 : passer à true
+    gold:
+      +schema: gold
+      +materialized: table
+      +enabled: false   # TODO partie 4 : passer à true
+
+seeds:
+  accidents:
+    +schema: referentiels
+
+flags:
+  send_anonymous_usage_stats: false
