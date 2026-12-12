@@ -8,7 +8,9 @@ qu'un autre programme écrive dans la base pendant qu'elle est ouverte.
 import time
 import duckdb
 
-con = duckdb.connect("accidents.duckdb", read_only=True)
+con = duckdb.connect("ui_catalog.duckdb")
+con.sql("ATTACH 'accidents.duckdb' AS accidents (READ_ONLY)")
+con.sql("USE accidents")
 con.sql("CALL start_ui_server()")
 print("Interface DuckDB : http://localhost:4213  (Ctrl+C pour arrêter)")
 try:
