@@ -1,6 +1,6 @@
 name: accidents
 version: "1.0.0"
-profile: accidents
+profile: accidents      # << nom du profil à chercher dans profiles.yml
 
 model-paths: ["models"]
 seed-paths: ["seeds"]
@@ -16,7 +16,7 @@ models:
     silver:
       +schema: silver
       +materialized: table
-      +enabled: false   # TODO partie 3 : passer à true
+      +enabled: true   # TODO partie 3 : passer à true
     gold:
       +schema: gold
       +materialized: table
