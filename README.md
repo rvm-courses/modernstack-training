@@ -55,3 +55,15 @@ output/              exports Parquet
 Bases de données annuelles des accidents corporels de la circulation routière, ONISR,
 publiées sur data.gouv.fr sous Licence Ouverte. La documentation des variables
 (« Description des bases de données annuelles ») est disponible sur la page du jeu de données.
+
+## Utiliser DuckDB UI
+
+Le script `explorer.py` dans le dossier `scripts/` lance l'interface graphique de DuckDB sur la base accidents.
+
+Pour la lancer, exécuter la commande suivante depuis un shell :
+```
+python scripts/explorer.py
+```
+
+Ce script doit être interrompu avant de lancer des opérations avec dbt (ex. : `dbt run`), sous peine de conflit d'accès.
+
