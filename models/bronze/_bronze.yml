@@ -3,4 +3,9 @@ version: 2
 models:
   - name: brz_caracteristiques
     description: "Copie brute des fichiers caracteristiques_*.csv."
-  # TODO partie 2 : décrire brz_lieux, brz_vehicules et brz_usagers
+  - name: brz_lieux
+    description: "Copie brute des fichiers lieux_*.csv."
+  - name: brz_usages
+    description: "Copie brute des fichiers usagers_*.csv."
+  - name: brz_vehicules
+    description: "Copie brute des fichiers vehicules_*.csv."
